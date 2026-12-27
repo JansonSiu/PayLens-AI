@@ -1,0 +1,19 @@
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.sqlite*
+data/
+.local-ai/
+.release/
+.human-review/
+.updates/
+Private Records/
+benchmark/
+*.pem
+*.key
+*.pdf
+*.eml
+tmp/
+output/
