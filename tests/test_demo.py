@@ -1,4 +1,6 @@
 import unittest
+import csv
+from pathlib import Path
 from fastapi.testclient import TestClient
 from app import app
 
@@ -34,6 +36,14 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(self.ask('Predict FPS volume in 2027')['status'],'refused')
         self.assertEqual(self.client.get('/data/synthetic.sqlite').status_code,404)
         self.assertEqual(self.client.post('/api/rag',json={'question':'Latest FPS volume'}).status_code,403)
+
+    def test_published_fixture(self):
+        rows=self.client.get('/demo-data/svf').json()['rows']
+        with (Path(__file__).parents[1]/'docs/synthetic-svf.csv').open() as f:
+            fixture=list(csv.DictReader(f))
+        self.assertEqual(len(fixture),24)
+        self.assertEqual(sorted((r['period'],r['category'],r['volume'],r['value']) for r in rows),
+                         sorted((r['quarter'],r['channel'],int(r['transaction_count']),int(r['value_hkd'])) for r in fixture))
 
     def test_reports(self):
         for key in ('online','credit','debit','pos','p2p','total'):

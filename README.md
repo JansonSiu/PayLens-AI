@@ -15,11 +15,12 @@ git clone https://github.com/JansonSiu/PayLens-AI.git
 cd PayLens-AI
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m uvicorn app:app --host 127.0.0.1 --port 8031
 ```
 
-On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. Open [localhost:8031](http://127.0.0.1:8031/). The first start creates an ignored SQLite file from [a seeded generator](demo.py). Every observation in this edition is fictional. The dashboard image above uses the same generator.
+On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. Open [localhost:8031](http://127.0.0.1:8031/). The first start creates an ignored SQLite file from [a seeded generator](demo.py). Every observation in this edition is fictional. The dashboard image above uses the same generator. [Inspect the synthetic quarterly SVF rows](docs/synthetic-svf.csv) without running the server.
 
 ## A two-minute investigation
 
