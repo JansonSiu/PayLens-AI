@@ -4,7 +4,7 @@ function printChart(r,key){
   const values=points.map(p=>p[key])
   const high=Math.max(...values),low=Math.min(...values)
   const base=low
-  const x=i=>34+592*i/Math.max(points.length-1,1)
+  const x=i=>42+576*i/Math.max(points.length-1,1)
   const y=v=>high===base?81:128-94*(v-base)/(high-base)
   const line=points.map((p,i)=>x(i)+','+y(p[key])).join(' ')
   const label=v=>key==='average'?tableNumber(key,v):compact(v)
@@ -17,9 +17,14 @@ function printChart(r,key){
     const last=i===points.length-1
     const valley=(values[i-1]>p[key] || values[i+1]>p[key]) && py<112
     const show=last||i===0||points.length<=8||i%2===0&&i<points.length-2
+    // A separate background keeps PDF viewers from painting a stroke over the digits.
+    const baseline=valley?py+19:py-11
+    const number=label(p[key])
+    const width=number.length*6.5+5
     return `<g transform="translate(${px},0)" text-anchor="middle">
       <circle cy="${py}" r="${last?5:4}" fill="#007964" stroke="white" stroke-width="1.5"/>
-      ${show?`<text y="${valley?py+18:py-11}" font-weight="600" stroke="white" stroke-width="4" paint-order="stroke">${label(p[key])}</text><text y="149">${date(p.period)}</text>`:''}
+      ${show?`<rect x="${-width/2}" y="${baseline-10}" width="${width}" height="13" fill="white"/>
+      <text y="${baseline}">${number}</text><text y="149">${date(p.period)}</text>`:''}
     </g>`
   }).join('')}</svg>`
 }

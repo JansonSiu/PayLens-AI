@@ -242,7 +242,7 @@ button:disabled{opacity:.58;cursor:default;transform:none}
  .sheet:first-child td:nth-child(2),.history-table tbody tr:last-child{color:var(--accent);font-weight:700}
  .fine,.citations{font-size:8.5pt;line-height:1.42;color:var(--muted);margin-top:7px}
  .print-chart{width:100%;display:block}
- .print-chart text{font:inherit;font-size:11px;fill:var(--ink)}
+ .print-chart text{font:400 11px Arial,"PingFang HK",sans-serif;font-variant-numeric:tabular-nums;fill:var(--ink);stroke:none;stroke-width:0}
  .turnover{margin-top:14px}
  .print-action{background:#e5f4ef;border-left:3px solid var(--accent);padding:13px 17px;margin:17px 0;font-size:9.5pt}
  .print-action div+div{margin-top:6px}
@@ -256,7 +256,6 @@ button:disabled{opacity:.58;cursor:default;transform:none}
  .sheet>.fine:has(+.folio){margin-bottom:10px}
  .print-edition .eyebrow{font-family:system-ui}
  .print-edition .lead{text-wrap:pretty}
- .print-edition .print-chart text{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
  .calculated .print-title{min-height:172px}
  .calculated .lead{font-size:11pt;line-height:1.5;margin:6px 0}
  .calculated .sheet:first-child :is(td,th),.short-series :is(td,th){padding-block:8px}
