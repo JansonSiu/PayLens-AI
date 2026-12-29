@@ -1,10 +1,45 @@
 # PayLens AI
 
-**Why did spending rise when the average payment fell?** PayLens separates the effect of payment count from the effect of payment size. Explore the figures, ask a follow-up in English or Traditional Chinese and export a two-page brief.
+**Bilingual payments analytics for Hong Kong · English and 繁體中文**
 
-[Run locally](#run-locally) · [Try a question](#a-two-minute-investigation) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
+Online spending rose **14.8%** in a simulated quarter. Did the business win more customers? The payment totals can tell us how spending grew. To measure acquisition, we would also need a count of first-time customers.
 
-![Synthetic PayLens dashboard with a Hong Kong harbour illustration, payment trends and a market alert](docs/dashboard.jpg)
+I built PayLens AI to help an analyst follow a market alert, check the maths behind an answer and share a two-page brief. The public demo runs locally on synthetic data without an API key or a paid model.
+
+**Janson Siu** · Python · FastAPI · SQLite · JavaScript · Financial analysis · AI evaluation
+
+[Run locally](#run-locally) · [Reproduce the example](#a-two-minute-investigation) · [System design](docs/architecture.md) · [Evaluation results](docs/evaluation.md)
+
+![PayLens AI dashboard showing the simulated Faster Payment System series and the Market watch panel](docs/dashboard.jpg)
+
+## What changed in online spending?
+
+The dashboard above opens on Faster Payment System activity. This example uses a separate series, [simulated online spending through stored value facilities](docs/synthetic-svf.csv).
+
+| Measure | Q3 2026 | Q4 2026 | Quarterly change |
+|:--|--:|--:|--:|
+| Payments | 8,787,000 | 12,000,000 | +36.6% |
+| Average payment | HK$259.25 | HK$218.00 | −15.9% |
+| Total spending | HK$2.278B | HK$2.616B | +14.8% |
+
+At the earlier average payment, the additional transactions would have added **HK$832.96M**. Applying the smaller average to the new count offsets **HK$494.96M**, leaving **HK$338M** in net growth. The [calculation](insights.py) uses unrounded inputs.
+
+For a payments team, that raises a concrete question. How did processing cost per payment change as the average payment fell? I'd check that alongside customer acquisition before recommending more spending on a campaign.
+
+## Engineering decisions
+
+| Problem | What I built | Inspect the implementation |
+|---|---|---|
+| A fluent answer can hide a calculation error | A restricted query plan, bound SQL values and a second calculation to check numerical claims | [Research engine](research.py) · [Quarterly aggregation](quarters.py) |
+| A follow-up in another language can lose the comparison period | Explicit context for the series, quarter and metric, shared across English and Traditional Chinese | [Dialogue](dialogue.py) · [Language handling](chinese.py) |
+| Analysts need to check where an answer came from | Linked source rows, visible calculations and a common snapshot for reports | [Reports](reports.py) · [Demo tests](tests/test_demo.py) |
+| A local model needs evidence and boundaries | In the original prototype, I combined keyword and embedding search, restricted tool calls and checked citations. The public edition includes this code for inspection with model calls disabled. | [Hybrid retrieval](semantic.py) · [Local AI](rag.py) |
+
+## What testing changed
+
+In a [132-question evaluation of the original prototype](docs/evaluation.md), both modes passed **117 of 117 numerical checks** using a shared calculation engine. The retrieval assistant matched all six required passages. Each mode declined eight of nine questions it should have refused. The missed refusal is a limitation of that run.
+
+One independent reviewer assessed 16 scenarios in both languages and found mixed-language prompts and a lost comparison period. I fixed those cases and replayed them as developer checks. The public tests below use generated data and cover a smaller, reproducible set of behaviours.
 
 ## Run locally
 
