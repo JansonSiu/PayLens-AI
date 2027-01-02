@@ -2,6 +2,8 @@
 
 **Bilingual payments analytics for Hong Kong · English and 繁體中文**
 
+**[Try the live demo](https://jansonsiu.github.io/PayLens-AI/)** · Explore simulated payment data in your browser. No sign-up or installation required.
+
 Online spending rose **14.8%** in a simulated quarter. Did the business win more customers? The payment totals can tell us how spending grew. To measure acquisition, we would also need a count of first-time customers.
 
 I built PayLens AI to help an analyst follow a market alert, check the maths behind an answer and share a two-page brief. The public demo runs locally on synthetic data without an API key or a paid model.
