@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" fill="#0a333b">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b3541"/><stop offset=".53" stop-color="#469697"/><stop offset=".81" stop-color="#ffda98"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#ffdda1" stop-opacity=".82"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#428887"/><stop offset="1" stop-color="#0a3139"/></linearGradient>
+  <pattern id="windows" width="19" height="23" patternUnits="userSpaceOnUse" fill="#8ac6b9">
+   <path d="M1 2h2v1H1zm5 0h7v1H6zm4 5h6v1h-6zm-8 5h6v1H2zm8 0h2v1h-2zm3 6h4v1h-4z"/>
+   <path d="M1 6h4v2H1zm12 6h3v1h-3zM4 18h6v1H4z" fill="#ffc878"/>
+  </pattern>
+  <pattern id="glass" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1v6H0zM0 1h5v.5H0z" fill="#71b5ad"/></pattern>
+  <pattern id="wave" width="137" height="29" patternUnits="userSpaceOnUse" fill="#97e1cf"><path d="M0 0h49v1H0zm45 9h34v1H45zm35 13h49v1H80zM110 6h15v1h-15zM9 15h20v1H9zm28 10h18v1H37z"/></pattern>
+  <path id="block" d="M0 100V60h7V39h8v-4h5v4h4v23h4V14h4v-3h7v3h3v41h4V28h19v44h4V46h8V17h4v-6h2V0h1v11h8v6h3v55h5V39h11v23h4V25h6v-4h9v4h3v30h8V39h12v41h6V62h5V44h13v56Z"/>
+  <g id="district"><use href="#block"/><use href="#block" fill="url(#windows)" opacity=".65"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h820v360H0z"/>
+ <circle cx="545" cy="162" r="219" fill="url(#halo)"/>
+ <circle cx="545" cy="162" r="72" fill="#ffe2a8"/>
+ <path fill="#fff1cb" opacity=".35" d="M405 116h108l-25 2h-58zm155 12h117l-60 2zm-48 24h141l-19 2H530zM273 97h128l-54 2zm389-43h123l-30 2h-74z"/>
+ <path fill="#528782" d="M0 215l110-74 70 31 76-54 22 9 24-6 96 61 37-10 56 25 50-30 20 7 86-50 27 14 72-43 72 38 30-20v170H0z"/>
+ <path fill="#29616a" d="M0 180l128-37 80 32 20-6 87 32 54-23 27 15 46-6 70 44 71-38 29 7 88-37 45 12 83-38v142H0z"/>
+ <g fill="#1c5059">
+  <use href="#district" transform="translate(118 174) scale(.9 1)"/><use href="#district" transform="translate(258 158) scale(1.1 1.2)"/>
+  <use href="#district" transform="translate(447 196) scale(.8 .8)"/><use href="#district" transform="translate(584 154) scale(1 1.2)"/><use href="#district" transform="translate(731 169)"/>
+ </g>
+ <!-- Central waterfront and the stepped crown of Two IFC -->
+ <path d="M363 277V110l4-27 4-14v-9h3v6h4V54h3v10h8V54h3v12h4v-6h3v9l5 14 4 27v167z"/>
+ <path fill="url(#glass)" d="M366 276V111l5-28 6-13h12l5 39v167z"/>
+ <path fill="#68b3a7" d="M398 75l6 32v147h-2V109zM363 130h45v2h-45zm0 40h45v2h-45zm0 40h45v2h-45z"/>
+ <path d="M302 274V151l8-13h26l8 13v123zM447 271V149h23v122z"/>
+ <path fill="url(#windows)" d="M304 154h37v115h-37zm146-2h17v119h-17z"/>
+ <!-- Bank of China Tower -->
+ <path d="M604 274V153l16-15V98l28 21v55l14 12v88z"/>
+ <path fill="#26636a" d="M620 98l28 21v55l-28 20zm0 96l42 41-42 39z"/>
+ <path fill="none" stroke="#a5dacc" stroke-width="1.6" d="M621 99V61m7 44V65m-8 33 28 21v55l-28 20v80m0-176v40l28 36m-44-21 16-15m-16 15 58 82-42 39m-16-56 58-32m0 0-14-12m-44 44 16 18 42-50"/>
+ <path d="M713 270V148l18-22 3-43 3 43 18 22v122z"/><path fill="url(#glass)" d="M717 150h23v115h-23z"/>
+ <use href="#district" transform="translate(211 193) scale(1.21 .86)"/><use href="#district" transform="translate(421 183) scale(.96 .97)"/><use href="#district" transform="translate(568 217) scale(.94 .63)"/><use href="#district" transform="translate(714 200) scale(1 .8)"/>
+ <path d="M0 271h820v12H0z"/><path fill="#ffd593" d="M265 274h73v2h-73zm100 0h50v2h-50zm93 0h105v2H458zm129 0h77v2h-77zm109 0h113v2H696z"/>
+ <path fill="url(#sea)" d="M0 281h820v79H0z"/>
+ <path opacity=".52" d="M353 281h61l-10 79h-45zm248 0h60l-9 79h-41zm110 0h43l12 79h-52z"/>
+ <path fill="url(#wave)" opacity=".46" d="M0 281h820v79H0z"/>
+ <path fill="#ffd48d" opacity=".8" d="M494 286h94v2h-94zm18 5h45v1h-45zm17 5h46v2h-46zm-24 6h49v1h-49zm27 6h33v2h-33zm-16 8h31v1h-31zm19 11h39v1h-39zm-19 10h34v1h-34zm-42-48h18v1h-18z"/>
+ <!-- Harbour junk -->
+ <g transform="translate(650 319)">
+  <path d="M-51-7Q0 1 53-9L39 4H-36Z"/><path stroke="#092731" stroke-width="2" d="M-22 0v-59M6 0v-83M31 0v-47"/>
+  <path fill="#d76542" d="M-23-56q-22 17-20 43l26 2q-9-19-6-45M6-79q-29 36-18 67l35-2Q5-36 6-79M31-45l-5 31 22-2z"/>
+  <path stroke="#582c29" fill="none" d="M-4-63l11 4m-17 8 19 4m-23 8 27 3m-27 10 32-1m-51-15 10 4m-16 5 17 4m-21 6 23 3m49-13 11 1m-13 9h17"/>
+  <path d="M-33 9h68l-8 3h-55zm13 6h58v1h-58zm12 4h29v2H-8z"/>
+ </g>
+ <path fill="none" stroke="#122f36" stroke-width="1.5" d="M483 80q8-2 12 3 6-8 14-7m-46-12q6-2 10 2 4-5 10-5m67 11q5-2 8 2 4-5 9-4"/>
+</svg>
